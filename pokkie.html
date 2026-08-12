@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pookie Proposal & Date Planner ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background-color: #ffcae0;
+      background-image: 
+        radial-gradient(#ffffff 15%, transparent 16%),
+        radial-gradient(#ffaec9 15%, transparent 16%);
+      background-size: 60px 60px;
+      background-position: 0 0, 30px 30px;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Press Start 2P', cursive;
+      overflow: hidden;
+    }
+
+    /* Container Box */
+    .card {
+      background: #ffe3ee;
+      border: 6px solid #ff69b4;
+      outline: 6px solid #ffffff;
+      border-radius: 28px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0px 12px 0px #db4389, 0px 20px 25px rgba(0, 0, 0, 0.15);
+      max-width: 420px;
+      width: 90%;
+      position: relative;
+      animation: float 3s ease-in-out infinite;
+      transition: all 0.5s ease;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Pixelated Frame for GIF */
+    .avatar-frame {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 15px auto;
+      background: #4a0e2e;
+      border: 5px solid #ff69b4;
+      border-radius: 20px;
+      padding: 6px;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 6px 0 #db4389;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      image-rendering: pixelated;
+    }
+
+    h1 {
+      color: #b0005d;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px #ffffff;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      min-height: 60px;
+    }
+
+    button {
+      font-family: 'Press Start 2P', cursive;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      outline: none;
+    }
+
+    #yesBtn {
+      background: #ff3385;
+      color: #ffffff;
+      border: 4px solid #ffffff;
+      padding: 12px 20px;
+      font-size: 12px;
+      box-shadow: 0 6px 0 #b0005d;
+    }
+
+    #yesBtn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #b0005d;
+    }
+
+    #noBtn {
+      background: #ffffff;
+      color: #ff3385;
+      border: 4px solid #ffb3d1;
+      padding: 12px 20px;
+      font-size: 12px;
+      box-shadow: 0 6px 0 #e699b8;
+    }
+
+    #subtitle {
+      margin-top: 15px;
+      color: #a3386c;
+      font-family: 'VT323', monospace;
+      font-size: 20px;
+    }
+
+    /* Floating Hearts Animation */
+    .heart {
+      position: absolute;
+      color: #ff4d94;
+      font-size: 20px;
+      animation: heartFly 2s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes heartFly {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-100px) scale(1.4); opacity: 0; }
+    }
+
+    /* --- DATE PLANNER STYLES (Hidden Initially) --- */
+    #datePlanner {
+      display: none;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    label {
+      font-size: 10px;
+      color: #b0005d;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 10px;
+      font-family: 'VT323', monospace;
+      font-size: 18px;
+      border: 3px solid #ff69b4;
+      border-radius: 10px;
+      background: #fff;
+      color: #b0005d;
+      outline: none;
+      box-shadow: 0 4px 0 #ffb3d1;
+    }
+
+    #submitDateBtn {
+      background: #ff3385;
+      color: white;
+      border: 3px solid #ffffff;
+      padding: 12px;
+      font-size: 11px;
+      box-shadow: 0 5px 0 #b0005d;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    #finalMessage {
+      display: none;
+      margin-top: 15px;
+      background: #ffffff;
+      border: 3px dashed #ff3385;
+      padding: 15px;
+      border-radius: 12px;
+      font-family: 'VT323', monospace;
+      font-size: 22px;
+      color: #b0005d;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <div class="avatar-frame">
+      <img id="catImg" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWJ2MG5hNTJnd3ZkMDB1Y2R1Nmg4dzRxZW9pdWVudWNmcnRxMjYzeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Lq0h93752f6J9tijrh/giphy.gif" alt="Pookie Pixel Cat">
+    </div>
+
+    <!-- Screen 1: Proposal -->
+    <div id="proposalScreen">
+      <h1 id="question">Will you go out<br>with me? 👉👈</h1>
+
+      <div class="btn-group">
+        <button id="yesBtn">YES! 💖</button>
+        <button id="noBtn">No 🥺</button>
+      </div>
+
+      <p id="subtitle">Click YES please~</p>
+    </div>
+
+    <!-- Screen 2: Date Planner -->
+    <div id="datePlanner">
+      <h1>YAYYY! Let's Plan Our Date! 📅✨</h1>
+      
+      <div>
+        <label for="dateType">WHAT ARE WE DOING? ☕🍕</label>
+        <select id="dateType">
+          <option value="Coffee Date ☕">Coffee & Croissants ☕</option>
+          <option value="Romantic Dinner 🍕">Romantic Dinner 🍷</option>
+          <option value="Boba & Walk 🧋">Boba Tea & Cute Walk 🧋</option>
+          <option value="Movie Night 🍿">Movie Night & Popcorn 🍿</option>
+          <option value="Cute Picnic 🧺">Sunset Picnic 🧺</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="dateTime">WHEN ARE WE GOING? ⏰</label>
+        <input type="datetime-local" id="dateTime">
+      </div>
+
+      <button id="submitDateBtn">LOCK IT IN! 🔒💖</button>
+    </div>
+
+    <!-- Screen 3: Confirmation -->
+    <div id="finalMessage"></div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const subtitle = document.getElementById('subtitle');
+    const question = document.getElementById('question');
+    const catImg = document.getElementById('catImg');
+    const card = document.getElementById('card');
+    
+    const proposalScreen = document.getElementById('proposalScreen');
+    const datePlanner = document.getElementById('datePlanner');
+    const submitDateBtn = document.getElementById('submitDateBtn');
+    const finalMessage = document.getElementById('finalMessage');
+
+    let yesSize = 12;
+    let paddingVert = 12;
+    let paddingHoriz = 20;
+
+    const cutePrompts = [
+      "Are you sure, pookie? 🥺",
+      "Think again sweetie! 💕",
+      "Don't break my heart! 💔",
+      "I'll buy you treats! 🍩",
+      "Pretty please? ✨",
+      "You have no choice now! 😤"
+    ];
+    let promptIdx = 0;
+
+    // Click No -> Make YES larger
+    noBtn.addEventListener('click', (e) => {
+      yesSize += 6;
+      paddingVert += 3;
+      paddingHoriz += 6;
+
+      yesBtn.style.fontSize = yesSize + 'px';
+      yesBtn.style.padding = `${paddingVert}px ${paddingHoriz}px`;
+
+      subtitle.innerText = cutePrompts[promptIdx % cutePrompts.length];
+      promptIdx++;
+
+      createHeart(e.clientX, e.clientY);
+    });
+
+    // Click Yes -> Show Date Planner Screen
+    yesBtn.addEventListener('click', () => {
+      catImg.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYmtpajk5MnhkNmYycTFiMjFwdXdqczlvaXZ1YTB6enJxcGtrdW45YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif";
+      proposalScreen.style.display = 'none';
+      datePlanner.style.display = 'flex';
+
+      // Set default date input to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      tomorrow.setHours(18, 0, 0, 0);
+      document.getElementById('dateTime').value = tomorrow.toISOString().slice(0, 16);
+
+      // Heart burst
+      for(let i = 0; i < 12; i++) {
+        setTimeout(() => {
+          const x = card.offsetLeft + Math.random() * card.offsetWidth;
+          const y = card.offsetTop + Math.random() * card.offsetHeight;
+          createHeart(x, y);
+        }, i * 80);
+      }
+    });
+
+    // Submit Date Plan -> Final Confirmation
+    submitDateBtn.addEventListener('click', () => {
+      const selectedType = document.getElementById('dateType').value;
+      const rawDate = document.getElementById('dateTime').value;
+      
+      if (!rawDate) {
+        alert("Please pick a date & time! 🥺");
+        return;
+      }
+
+      const formattedDate = new Date(rawDate).toLocaleString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      });
+
+      datePlanner.style.display = 'none';
+      finalMessage.style.display = 'block';
+      
+      finalMessage.innerHTML = `
+        <strong>IT'S A DATE! 🎉</strong><br><br>
+        <strong>Plan:</strong> ${selectedType}<br>
+        <strong>When:</strong> ${formattedDate}<br><br>
+        <i>Can't wait to see you! 🥰💖</i>
+      `;
+
+      catImg.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Yyb212YWdyMnUxaThjODh6Zm96bzV0Mzg2cm9iYzhxcXIzMG8zcCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/K1tgb1IUeBOgw/giphy.gif";
+    });
+
+    function createHeart(x, y) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerText = ['💖', '💗', '✨', '🌸', '💕'][Math.floor(Math.random() * 5)];
+      heart.style.left = x + 'px';
+      heart.style.top = y + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 2000);
+    }
+  </script>
+</body>
+</html>
